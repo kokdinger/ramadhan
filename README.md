@@ -1,0 +1,87 @@
+# Ramadan & Tadabbur 30 Hari
+
+SPA React + Vite + TypeScript + Tailwind, backend Supabase (paket gratis). Konten tadabbur berupa JSON statis.
+
+## 1. Setup Supabase
+1. Buat proyek di https://supabase.com (paket Free).
+2. Buka **SQL Editor > New query**, tempel isi `supabase/migrations/0001_init.sql`, klik **Run**.
+2b. Jalankan juga `0002_grants.sql`, `0003_fase4.sql`, dan `0004_admin.sql`, dan `0005_premium_audio_konten.sql`, dan `0006_premium_gating.sql` berurutan (0003 menambah kolom khatam, tabel admin, dan override kalender). Jika proyek Anda sudah menjalankan `0001` versi lama dan muncul error "permission denied for table", jalankan `supabase/migrations/0002_grants.sql`.
+3. Verifikasi di **Table Editor**: 5 tabel muncul dengan ikon RLS aktif. Di **Database > Triggers** ada `on_auth_user_created`.
+4. **Authentication > Providers > Email**: aktif. Tentukan apakah *Confirm email* dinyalakan (disarankan aktif).
+5. **Authentication > URL Configuration**: isi *Site URL* (mis. `http://localhost:5173`; ganti ke domain produksi saat rilis) dan tambahkan domain produksi di *Redirect URLs*.
+6. Google OAuth (dipakai di Fase 2): buat OAuth Client ID (Web) di Google Cloud Console, redirect URI = `https://<project-ref>.supabase.co/auth/v1/callback`, lalu isi Client ID dan Secret di **Authentication > Providers > Google**.
+7. Ambil **Project URL** dan **anon public key** di **Project Settings > API**.
+
+## 2. Setup lokal
+```bash
+npm install
+cp .env.example .env     # isi VITE_SUPABASE_URL dan VITE_SUPABASE_ANON_KEY
+npm run dev
+```
+
+## 3. Konten
+- `public/content/tadabbur-30.json`: hari 1-3 lengkap, hari 4-30 placeholder (`"placeholder": true`).
+- `public/content/hijri-calendar.json`: tabel awal bulan Hijriah. **Perbarui manual** setelah sidang isbat Kemenag (ubah `startGregorian`, `length`, `confirmed`).
+- `public/audio/`: taruh file audio sesuai path di JSON.
+- Teks Arab dan terjemahan harus diverifikasi terhadap mushaf Kemenag / ustaz sebelum rilis.
+
+## 4. Deploy
+Build: `npm run build`, output `dist/`.
+- **Vercel**: import repo, framework Vite; `vercel.json` sudah mengatur fallback SPA.
+- **Netlify / Cloudflare Pages**: build command `npm run build`, publish dir `dist`; `public/_redirects` mengatur fallback SPA.
+- Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` di environment variables hosting.
+
+## Catatan paket gratis Supabase
+Proyek Free otomatis di-pause setelah sekitar 1 minggu tanpa aktivitas; pastikan ada trafik atau ping berkala sebelum dan sesudah rilis.
+
+## Auth (Fase 2)
+- Email/password + Google OAuth lewat Supabase Auth. Sesi disimpan supabase-js; `AuthProvider` ada di `src/hooks/useAuth.tsx`.
+- Route privat dibungkus `ProtectedRoute`; `/login` dan `/register` memakai `PublicOnlyRoute`.
+- **Email konfirmasi:** layanan email bawaan Supabase hanya mengirim beberapa email per jam. Untuk pendaftaran massal, atur SMTP sendiri di **Authentication > SMTP Settings** (tersedia di paket gratis, mis. via Resend atau Brevo), atau matikan *Confirm email* (dengan risiko akun email palsu).
+- Atur panjang sandi minimum 8 di **Authentication > Providers > Email**.
+- **Uji kuota penuh:** di SQL Editor, ganti angka `10000` dengan `1` pada fungsi `handle_new_user` dan `registration_open`, coba daftar akun baru, lalu kembalikan ke `10000`.
+
+## Tracker (Fase 3)
+- `daily_progress.hijri_date` memakai kunci Hijriah (mis. `1448-09-01`), dihitung dari `public/content/hijri-calendar.json`. Bulan berurutan: awal bulan berikutnya harus sama dengan `startGregorian + length` bulan sebelumnya.
+- Daftar tugas ada di `src/lib/tasks.ts` (Puasa dan Tarawih hanya tampil di bulan Ramadan).
+- Streak dihitung di klien dari seluruh `daily_progress` lalu disimpan ke tabel `streaks`. Ambang hari aktif: `STREAK_MIN_RATIO` di `src/lib/streak.ts` (default 0,5).
+
+## Khatam (Fase 4)
+- Mushaf 604 halaman; juz mengikuti pembagian Madinah (juz 1 = hal. 1-21, juz 2 mulai hal. 22, dst., juz 30 mulai hal. 582). Logika ada di `src/lib/khatam.ts`.
+- `khatam_log.halaman` = posisi halaman terakhir yang dibaca (bukan jumlah). Progres = halaman tertinggi sejak `profiles.khatam_mulai`.
+- Target adaptif: jatah hari ini = ceil(sisa halaman sampai kemarin / sisa hari termasuk hari ini).
+
+## Admin (`/admin`)
+Menu admin: statistik, Kalender Hijriah, Konten Tadabbur (edit 30 hari lalu unduh JSON), Pengaturan Aplikasi (batas pengguna, buka/tutup pendaftaran, pengumuman). Daftar hal yang masih dikelola lewat kode ada di halaman yang sama. Uji kuota penuh cukup dengan menurunkan batas pengguna di Pengaturan Aplikasi.
+
+## Mengubah tanggal Hijriah
+Cara 1, lewat berkas (butuh deploy ulang): edit `public/content/hijri-calendar.json`.
+Cara 2, lewat halaman admin `/admin/kalender` (tanpa deploy): jadikan akun Anda admin dengan SQL di bagian akhir `0003_fase4.sql`. Data di tabel `hijri_months` menimpa JSON.
+
+## Tadabbur dan Jurnal (Fase 5)
+- `/tadabbur?hari=N`: kartu harian (ayat Arab RTL + latin + terjemah, kosakata, struktur, audio, refleksi). Hari bawaan: saat Ramadan mengikuti tanggal Hijriah; di luar Ramadan adalah hari pertama yang belum direfleksikan.
+- Ukuran huruf Arab (A- / A+) tersimpan di browser. Audio bisa diperlambat (1x, 0,75x, 0,5x).
+- `/jurnal`: riwayat refleksi, bisa diubah (membuka hari terkait) atau dihapus.
+- Setelah menyimpan refleksi, tersedia tombol untuk mencentang tugas Tadabbur hari ini di tracker.
+- Audio: taruh file di `public/audio/` dan isi URL-nya lewat editor di `/admin/tadabbur`.
+
+## Akun admin
+Daftarkan akun biasa (atau buat di Supabase Dashboard > Authentication > Users > Add user), lalu jalankan `supabase/jadikan_admin.sql` dengan email akun itu. Setelah masuk, tautan "Admin" muncul di kanan atas, atau buka `/admin`.
+
+## Premium, pengaturan pengguna, dan konten dari admin (Fase 6)
+- **Pengaturan pengguna** (`/pengaturan`): ubah nama, buat atau ganti kata sandi (pengguna Google bisa membuat kata sandi agar masuk tanpa Google), tema, dan aktivasi premium. "Lupa kata sandi" ada di halaman masuk. Tambahkan `https://domain-anda/atur-sandi` ke Redirect URLs di Authentication > URL Configuration.
+- **Premium**: dibeli manual lewat admin. Admin membuat kode di `/admin/premium` dengan masa aktif pilihan; pengguna menukarnya di Pengaturan. Penukaran dibatasi 10 percobaan gagal per jam. Fitur premium saat ini: tracker kustom (maksimal 20). Penambahan tracker dicek di database, bukan hanya di tampilan.
+- **Konten tadabbur dari admin**: `/admin/tadabbur` menyimpan perubahan ke tabel `tadabbur_content` (menimpa JSON bawaan per hari). Audio diunggah ke bucket Storage `tadabbur-audio` (publik, maks. 10 MB per file; paket gratis Supabase menyediakan 1 GB).
+- **Dashboard** (`/dashboard`) merangkum ibadah hari ini, streak, khatam, dan tadabbur.
+- Daftar uji alur: `docs/UJI-ALUR.md`.
+
+## Pembagian akses
+| Fitur | Gratis | Premium |
+|---|---|---|
+| Tracker ibadah bawaan, streak, kalender | ya | ya |
+| Target khatam | tidak | ya |
+| Tadabbur harian | tidak | ya |
+| Jurnal refleksi | tidak | ya |
+| Tracker kustom | tidak | ya |
+
+Akun admin dianggap punya akses penuh. Saat premium berakhir, data tetap tersimpan dan hanya penambahan atau perubahan yang ditolak. Tampilan dikunci lewat `PremiumRoute`; penulisan dikunci di database oleh `0006_premium_gating.sql`.

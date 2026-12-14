@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-kertas text-zinc-800 antialiased; }
+  html.dark { @apply bg-zamrud-950 text-zinc-100; }
+  button, a { @apply min-h-[44px]; }
+}

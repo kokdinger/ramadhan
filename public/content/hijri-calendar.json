@@ -1,0 +1,12 @@
+{
+  "source": "ESTIMASI. Perbarui startGregorian/length dan set confirmed=true setelah sidang isbat Kemenag RI. Bulan berurutan: startGregorian bulan berikutnya = startGregorian + length.",
+  "months": [
+    { "year": 1448, "month": 5,  "name": "Jumadil Awal", "startGregorian": "2026-10-14", "length": 29, "confirmed": false },
+    { "year": 1448, "month": 6,  "name": "Jumadil Akhir", "startGregorian": "2026-11-12", "length": 30, "confirmed": false },
+    { "year": 1448, "month": 7,  "name": "Rajab", "startGregorian": "2026-12-12", "length": 29, "confirmed": false },
+    { "year": 1448, "month": 8,  "name": "Sya'ban", "startGregorian": "2027-01-10", "length": 29, "confirmed": false },
+    { "year": 1448, "month": 9,  "name": "Ramadan", "startGregorian": "2027-02-08", "length": 30, "confirmed": false },
+    { "year": 1448, "month": 10, "name": "Syawal", "startGregorian": "2027-03-10", "length": 29, "confirmed": false },
+    { "year": 1448, "month": 11, "name": "Zulkaidah", "startGregorian": "2027-04-08", "length": 30, "confirmed": false }
+  ]
+}

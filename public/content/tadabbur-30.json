@@ -1,0 +1,689 @@
+[
+  {
+    "day": 1,
+    "ayat": {
+      "arab": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+      "latin": "Al-ḥamdu lillāhi rabbil-ʿālamīn",
+      "terjemah": "Segala puji bagi Allah, Tuhan semesta alam.",
+      "surah": "Al-Fatihah",
+      "ayat_number": 2
+    },
+    "kosakata": {
+      "kata": "رَبّ",
+      "root": "ر-ب-ب",
+      "arti": "Tuhan; Pemelihara, Pengatur, dan Pendidik",
+      "audio_url": "/audio/kosakata/001-rabb.mp3"
+    },
+    "struktur": {
+      "judul": "Kalimat nominal (jumlah ismiyyah)",
+      "penjelasan": "Ayat ini diawali isim: \"al-ḥamd\" (mubtada', yang diberi kabar) lalu \"lillāh\" (khabar berupa jar-majrur: huruf lām + Allah). Huruf lām di sini bermakna kekhususan: segala puji itu milik Allah."
+    },
+    "refleksi_prompt": "Nikmat apa yang hari ini ingin kamu kembalikan pujiannya kepada Allah? Tulis satu saja, sebutkan sedetail mungkin.",
+    "audio_ayat_url": "/audio/ayat/001-002.mp3"
+  },
+  {
+    "day": 2,
+    "ayat": {
+      "arab": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+      "latin": "Qul huwallāhu aḥad",
+      "terjemah": "Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa.\"",
+      "surah": "Al-Ikhlas",
+      "ayat_number": 1
+    },
+    "kosakata": {
+      "kata": "أَحَد",
+      "root": "أ-ح-د",
+      "arti": "Satu, esa; tunggal tanpa bagian dan tanpa tandingan",
+      "audio_url": "/audio/kosakata/112-ahad.mp3"
+    },
+    "struktur": {
+      "judul": "Perintah \"qul\" lalu pernyataan tauhid",
+      "penjelasan": "\"Qul\" adalah fi'il amr (kata kerja perintah) yang artinya \"katakanlah\". Isi yang diperintahkan untuk dikatakan adalah kalimat nominal: \"huwa\" (Dia), \"Allāhu\", \"aḥad\". Para ahli nahwu menguraikan i'rab ayat ini dengan beberapa cara; yang penting bagi pemula: ayat ini menegaskan keesaan Allah."
+    },
+    "refleksi_prompt": "Apa yang hari ini paling sering menyita hatimu sehingga terasa seperti 'sesembahan' kecil? Bagaimana kamu mengembalikan fokus kepada Yang Esa?",
+    "audio_ayat_url": "/audio/ayat/112-001.mp3"
+  },
+  {
+    "day": 3,
+    "ayat": {
+      "arab": "وَٱلْعَصْرِ",
+      "latin": "Wal-ʿaṣr",
+      "terjemah": "Demi masa.",
+      "surah": "Al-'Asr",
+      "ayat_number": 1
+    },
+    "kosakata": {
+      "kata": "عَصْر",
+      "root": "ع-ص-ر",
+      "arti": "Masa, waktu (juga: waktu sore/asar)",
+      "audio_url": "/audio/kosakata/103-asr.mp3"
+    },
+    "struktur": {
+      "judul": "Wawu qasam (huruf sumpah)",
+      "penjelasan": "Huruf \"wāw\" di awal kata bukan berarti \"dan\" melainkan sumpah: \"demi\". Kata sesudahnya (\"al-ʿaṣr\") berharakat kasrah karena majrur oleh wawu sumpah. Allah bersumpah dengan waktu untuk menekankan betapa berharganya waktu."
+    },
+    "refleksi_prompt": "Jika waktumu hari ini adalah modal, ke mana modal itu paling banyak mengalir? Satu kebiasaan apa yang ingin kamu geser ke ibadah?",
+    "audio_ayat_url": "/audio/ayat/103-001.mp3"
+  },
+  {
+    "day": 4,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 5,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 6,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 7,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 8,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 9,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 10,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 11,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 12,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 13,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 14,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 15,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 16,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 17,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 18,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 19,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 20,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 21,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 22,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 23,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 24,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 25,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 26,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 27,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 28,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 29,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  },
+  {
+    "day": 30,
+    "placeholder": true,
+    "ayat": {
+      "arab": "",
+      "latin": "",
+      "terjemah": "",
+      "surah": "",
+      "ayat_number": 0
+    },
+    "kosakata": {
+      "kata": "",
+      "root": "",
+      "arti": "",
+      "audio_url": ""
+    },
+    "struktur": {
+      "judul": "",
+      "penjelasan": ""
+    },
+    "refleksi_prompt": "",
+    "audio_ayat_url": ""
+  }
+]
