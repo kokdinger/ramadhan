@@ -28,7 +28,8 @@ npm run dev
 ## 4. Deploy
 Build: `npm run build`, output `dist/`.
 - **Vercel**: import repo, framework Vite; `vercel.json` sudah mengatur fallback SPA.
-- **Netlify / Cloudflare Pages**: build command `npm run build`, publish dir `dist`; `public/_redirects` mengatur fallback SPA.
+- **Cloudflare Workers/Pages (wrangler)**: build command `npm run build`, deploy command `npx wrangler deploy`; fallback SPA diatur `assets.not_found_handling: "single-page-application"` di `wrangler.jsonc`. **Jangan** tambahkan `public/_redirects` berisi `/* /index.html 200` — Cloudflare menolaknya dengan error `Invalid _redirects configuration: Infinite loop detected` (code 100324).
+- **Netlify**: build command `npm run build`, publish dir `dist`, tambahkan `_redirects` berisi `/*  /index.html  200` (khusus Netlify, jangan di-commit untuk Cloudflare).
 - Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` di environment variables hosting.
 
 ## Catatan paket gratis Supabase
