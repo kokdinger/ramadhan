@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { groupMessage } from '../lib/groups';
+import { GROUPS_NOT_READY, groupMessage, isRpcMissing } from '../lib/groups';
 import { supabase } from '../lib/supabase';
 import type { MyGroupRow } from '../types/database';
 import { useAuth } from './useAuth';
@@ -22,7 +22,7 @@ export function useGroups() {
     let active = true;
     void supabase.rpc('my_groups').then(({ data, error: err }) => {
       if (!active) return;
-      if (err) setError(err.message.includes('does not exist') ? 'Fitur grup belum aktif. Jalankan 0007_v2_grup.sql.' : err.message);
+      if (err) setError(isRpcMissing(err) ? GROUPS_NOT_READY : err.message);
       else {
         setGroups(data);
         setError(null);
@@ -38,7 +38,7 @@ export function useGroups() {
 
   const create = useCallback(async (name: string): Promise<ActionOutcome> => {
     const { data, error: err } = await supabase.rpc('create_group', { p_name: name });
-    if (err) return { message: 'Gagal membuat grup. Coba lagi.' };
+    if (err) return { message: isRpcMissing(err) ? GROUPS_NOT_READY : 'Gagal membuat grup. Coba lagi.' };
     if (data.status !== 'ok') return { message: groupMessage(data.status) };
     setReloadKey((k) => k + 1);
     return { message: null, id: data.id };
@@ -46,7 +46,7 @@ export function useGroups() {
 
   const join = useCallback(async (code: string): Promise<ActionOutcome> => {
     const { data, error: err } = await supabase.rpc('join_group', { p_code: code });
-    if (err) return { message: 'Gagal bergabung. Coba lagi.' };
+    if (err) return { message: isRpcMissing(err) ? GROUPS_NOT_READY : 'Gagal bergabung. Coba lagi.' };
     if (data.status === 'ok' || data.status === 'already_member') {
       setReloadKey((k) => k + 1);
       return { message: null, id: data.id };

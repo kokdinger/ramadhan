@@ -24,6 +24,23 @@ export function groupMessage(status: string): string {
   return MESSAGES[status] ?? 'Terjadi kesalahan. Silakan coba lagi.';
 }
 
+/** Pesan saat migrasi 0007 belum dijalankan di database. */
+export const GROUPS_NOT_READY =
+  'Fitur grup belum aktif di database. Jalankan supabase/migrations/0007_v2_grup.sql di SQL Editor Supabase, lalu muat ulang halaman ini.';
+
+/**
+ * Deteksi fungsi RPC belum ada di database (migrasi belum dijalankan).
+ * PostgREST mengembalikan PGRST202: "Could not find the function public.my_groups
+ * without parameters in the schema cache" — bukan pesan "does not exist".
+ */
+export function isRpcMissing(err: { code?: string | null; message: string } | null | undefined): boolean {
+  if (!err) return false;
+  return (
+    err.code === 'PGRST202' ||
+    /could not find the function|schema cache|function .* does not exist/i.test(err.message)
+  );
+}
+
 /** Rapikan kode yang diketik atau ditempel: huruf besar, tanpa spasi, format XXXXX-XXXXX bila 10 karakter. */
 export function normalizeInviteCode(input: string): string {
   const raw = input.toUpperCase().replace(/[^A-Z0-9]/g, '');

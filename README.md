@@ -32,6 +32,11 @@ Build: `npm run build`, output `dist/`.
 - **Netlify**: build command `npm run build`, publish dir `dist`, tambahkan `_redirects` berisi `/*  /index.html  200` (khusus Netlify, jangan di-commit untuk Cloudflare).
 - Isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` di environment variables hosting.
 
+### Troubleshooting
+
+- **Halaman `/grup` menampilkan `Could not find the function public.my_groups ... in the schema cache`**: migrasi `0007_v2_grup.sql` belum dijalankan di proyek Supabase. Buka **SQL Editor**, tempel seluruh isi `supabase/migrations/0007_v2_grup.sql`, klik **Run**, lalu muat ulang halaman (file ini idempoten, aman dijalankan berulang).
+  Cek cepat tanpa membuka dashboard: `POST https://<project-ref>.supabase.co/rest/v1/rpc/my_groups` dengan header `apikey: <anon key>` — bila balas `PGRST202`/`PGRST205`, tabel `groups`/`group_members` dan fungsinya memang belum ada.
+
 ## Catatan paket gratis Supabase
 Proyek Free otomatis di-pause setelah sekitar 1 minggu tanpa aktivitas; pastikan ada trafik atau ping berkala sebelum dan sesudah rilis.
 

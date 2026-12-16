@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { todayISO } from '../lib/hijri';
-import { groupMessage } from '../lib/groups';
+import { GROUPS_NOT_READY, groupMessage, isRpcMissing } from '../lib/groups';
 import { supabase } from '../lib/supabase';
 import type { GroupActionResult, GroupMemberProgress, MyGroupRow } from '../types/database';
 import { useAuth } from './useAuth';
@@ -24,7 +24,8 @@ export function useGroupDetail(groupId: string | undefined) {
       if (!active) return;
       const mine = g.data?.find((x) => x.id === groupId) ?? null;
       if (g.error || p.error || !mine) {
-        setError('Grup tidak ditemukan, atau Anda bukan anggotanya.');
+        const notReady = isRpcMissing(g.error) || isRpcMissing(p.error);
+        setError(notReady ? GROUPS_NOT_READY : 'Grup tidak ditemukan, atau Anda bukan anggotanya.');
         setLoading(false);
         return;
       }
