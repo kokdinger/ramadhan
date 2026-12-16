@@ -41,6 +41,12 @@ export default function JurnalPage() {
         <p className="text-sm opacity-70">{journal.entries.length} dari {TADABBUR_DAYS} hari sudah direfleksikan.</p>
       </header>
 
+      {journal.entries.length > 0 && (
+        <Link to="/jurnal/cetak" className="flex min-h-[44px] items-center justify-center rounded-lg border border-zinc-300 px-4 text-sm font-semibold dark:border-zamrud-700">
+          Ekspor ke PDF
+        </Link>
+      )}
+
       {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-200">{error}</p>}
 
       {journal.entries.length === 0 ? (

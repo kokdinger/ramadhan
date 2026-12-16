@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           needsConfirmation: false,
         };
       }
-      return { error: translateAuthError(error.message), needsConfirmation: false };
+      return { error: translateAuthError(error.message, error.code), needsConfirmation: false };
     }
 
     // Email sudah terdaftar + konfirmasi email aktif: Supabase mengembalikan user tanpa identities.
@@ -106,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return { error: error ? translateAuthError(error.message) : null };
+    return { error: error ? translateAuthError(error.message, error.code) : null };
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
@@ -114,7 +114,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       provider: 'google',
       options: { redirectTo: `${window.location.origin}/dashboard` },
     });
-    return { error: error ? translateAuthError(error.message) : null };
+    return { error: error ? translateAuthError(error.message, error.code) : null };
   }, []);
 
   const signOut = useCallback(async () => {

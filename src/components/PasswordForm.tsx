@@ -33,7 +33,7 @@ export default function PasswordForm({ submitLabel = 'Simpan kata sandi', onSucc
     const { error: err } = await supabase.auth.updateUser({ password });
     setSaving(false);
     if (err) {
-      setError(translateAuthError(err.message));
+      setError(translateAuthError(err.message, err.code));
       return;
     }
     setPassword('');

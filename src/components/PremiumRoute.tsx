@@ -15,7 +15,11 @@ const FEATURES: Record<string, { title: string; desc: string }> = {
   },
   '/jurnal': {
     title: 'Jurnal Refleksi',
-    desc: 'Riwayat seluruh refleksi tadabbur Anda.',
+    desc: 'Riwayat seluruh refleksi tadabbur Anda dan ekspor ke PDF.',
+  },
+  '/grup': {
+    title: 'Grup Tadarus',
+    desc: 'Tadarus bersama keluarga dan teman, saling melihat progres khatam.',
   },
 };
 
@@ -27,7 +31,8 @@ export default function PremiumRoute() {
   if (sub.loading) return <Spinner />;
   if (sub.hasAccess) return <Outlet />;
 
-  const f = FEATURES[pathname] ?? { title: 'Fitur ini', desc: '' };
+  const match = Object.entries(FEATURES).find(([key]) => pathname === key || pathname.startsWith(`${key}/`));
+  const f = match?.[1] ?? { title: 'Fitur ini', desc: '' };
 
   return (
     <div className="space-y-4 px-4 pb-8 pt-4">
@@ -44,7 +49,8 @@ export default function PremiumRoute() {
           <ul className="list-disc pl-5">
             <li>Target khatam</li>
             <li>Tadabbur harian</li>
-            <li>Jurnal refleksi</li>
+            <li>Jurnal refleksi dan ekspor PDF</li>
+            <li>Grup tadarus</li>
             <li>Tracker kustom buatan sendiri</li>
           </ul>
           <p className="mt-2 opacity-70">Tracker ibadah harian bawaan tetap gratis.</p>

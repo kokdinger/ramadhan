@@ -92,6 +92,37 @@ export type AdminStats = {
   codes_unused: number;
 };
 
+export type GroupActionResult = {
+  status: string;
+  id?: string;
+  name?: string;
+  invite_code?: string;
+};
+export type MyGroupRow = {
+  id: string;
+  name: string;
+  role: 'owner' | 'member';
+  created_at: string;
+  share_progress: boolean;
+  member_count: number;
+  invite_code: string | null;
+};
+export type GroupMemberProgress = {
+  user_id: string;
+  role: 'owner' | 'member';
+  joined_at: string;
+  share_progress: boolean;
+  is_me: boolean;
+  nama: string;
+  current_streak: number | null;
+  last_active_date: string | null;
+  khatam_pos: number | null;
+  pages_today: number | null;
+  target_days: number | null;
+  khatam_mulai: string | null;
+  reflections: number | null;
+};
+
 type Table<Row, Insert> = {
   Row: Row;
   Insert: Insert;
@@ -126,6 +157,15 @@ export type Database = {
       admin_grant_premium: { Args: { p_email: string; p_days: number }; Returns: string };
       admin_revoke_premium: { Args: { p_email: string }; Returns: boolean };
       admin_list_premium: { Args: Record<string, never>; Returns: AdminPremiumRow[] };
+      create_group: { Args: { p_name: string }; Returns: GroupActionResult };
+      join_group: { Args: { p_code: string }; Returns: GroupActionResult };
+      my_groups: { Args: Record<string, never>; Returns: MyGroupRow[] };
+      group_progress: { Args: { p_group: string; p_today: string }; Returns: GroupMemberProgress[] };
+      leave_group: { Args: { p_group: string }; Returns: GroupActionResult };
+      remove_group_member: { Args: { p_group: string; p_user: string }; Returns: GroupActionResult };
+      delete_group: { Args: { p_group: string }; Returns: GroupActionResult };
+      regenerate_invite: { Args: { p_group: string }; Returns: GroupActionResult };
+      set_group_sharing: { Args: { p_group: string; p_share: boolean }; Returns: GroupActionResult };
     };
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

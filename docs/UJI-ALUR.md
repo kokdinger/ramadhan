@@ -46,3 +46,30 @@ Gratis: hanya tracker ibadah bawaan. Premium: khatam, tadabbur, jurnal, tracker 
 - [ ] Ganti tema Terang, Gelap, Ikuti perangkat di Pengaturan. Muat ulang: tidak ada kilatan tema yang salah.
 - [ ] B membuka `/admin`: "Akses ditolak". B memanggil `admin_stats` lewat API: ditolak.
 - [ ] Uji di layar ponsel (lebar sekitar 375 px) dan dengan pembaca layar pada form login serta tracker.
+
+## 7. V2.0
+Jalankan `0007_v2_grup.sql` lebih dulu. Gunakan tiga akun: admin atau premium (A), premium lain (B), gratis (C).
+
+**Ramadan Companion**
+- [ ] Buka `/ramadan` (akun gratis): pilih kota, hitung mundur tampil dan berdetak tiap detik.
+- [ ] Bandingkan jadwal hari ini dengan jadwal resmi Kemenag atau adzan di masjid setempat. Selisih lebih dari 2 menit: catat kota dan tanggalnya.
+- [ ] Ganti kota ke Makassar atau Jayapura: label zona waktu berubah (WITA atau WIT) dan jam ikut bergeser.
+- [ ] "Gunakan lokasi saya" menampilkan kota terdekat. Tolak izin lokasi: muncul pesan, daftar kota tetap bisa dipakai.
+- [ ] Aktifkan pengingat, beri izin notifikasi, set pengingat berbuka dalam beberapa menit dari sekarang (ubah jam perangkat atau tunggu): notifikasi muncul saat tab terbuka.
+- [ ] Tolak izin notifikasi: muncul pesan dan tombol kalender tetap bisa dipakai.
+- [ ] Unduh kalender `.ics`, impor ke aplikasi kalender di ponsel: ada acara sahur dan berbuka dengan alarm.
+- [ ] Doa sesuai fase: sebelum imsak muncul niat dan hadis sahur; siang muncul doa berbuka; doa Lailatul Qadr hanya pada malam hari ke-20 Ramadan ke atas.
+- [ ] Dashboard menampilkan kartu hitung mundur setelah kota dipilih.
+
+**Grup tadarus**
+- [ ] C (gratis) membuka `/grup`: terkunci. Memanggil `create_group` atau `join_group` lewat API: status `not_premium`.
+- [ ] A membuat grup dan menyalin pesan undangan. B membuka tautan undangan (belum masuk: setelah login kembali ke tautan dengan kode terisi) lalu bergabung.
+- [ ] A dan B mencatat bacaan khatam. Halaman grup menampilkan progres, tambahan hari ini, streak, dan ringkasan bersama pada kedua akun.
+- [ ] B mematikan "Bagikan progres": A hanya melihat "tidak membagikan progresnya". Ringkasan bersama tidak menghitung B.
+- [ ] Kode salah 11 kali berturut-turut: percobaan ke-11 ditolak (batas percobaan).
+- [ ] A mengeluarkan B, A mengganti kode undangan (kode lama ditolak), B keluar sendiri, pemilik tidak bisa keluar, hapus grup menghapus untuk semua.
+- [ ] Anggota biasa memanggil `remove_group_member` atau `regenerate_invite`: status `not_owner`. Pengguna non-anggota memanggil `group_progress`: ditolak.
+
+**Ekspor PDF**
+- [ ] Di Jurnal, "Ekspor ke PDF" membuka halaman cetak. Matikan dan nyalakan opsi isi: pratinjau berubah.
+- [ ] Simpan sebagai PDF di Chrome desktop dan di ponsel: teks Arab tersambung dan terbaca benar, tidak terpotong di tengah entri, mode gelap tidak memengaruhi hasil.

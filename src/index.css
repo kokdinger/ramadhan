@@ -7,3 +7,16 @@
   html.dark { @apply bg-zamrud-950 text-zinc-100; }
   button, a { @apply min-h-[44px]; }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+  html,
+  html.dark,
+  html.dark body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}

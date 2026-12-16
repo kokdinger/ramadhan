@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import CountdownCard from '../components/CountdownCard';
 import ProgressRing from '../components/ProgressRing';
 import StreakCard from '../components/StreakCard';
 import { useAuth } from '../hooks/useAuth';
+import { useCity } from '../hooks/useCity';
 import { useKhatam } from '../hooks/useKhatam';
 import { useSubscription } from '../hooks/useSubscription';
 import { useTadabbur } from '../hooks/useTadabbur';
@@ -100,6 +102,7 @@ function PremiumTeaser() {
 
 export default function DashboardPage() {
   const { user } = useAuth();
+  const { city } = useCity();
   const sub = useSubscription();
   const tr = useTracker();
 
@@ -113,6 +116,18 @@ export default function DashboardPage() {
         <h2 className="text-xl font-bold text-zamrud-800 dark:text-zamrud-200">Assalamu’alaikum{nama && `, ${nama}`}</h2>
         {tr.hijri && <p className="text-sm opacity-70">{tr.hijri.day} {tr.hijri.monthName} {tr.hijri.year} H</p>}
       </header>
+
+      {city ? (
+        <Link to="/ramadan" aria-label="Buka Ramadan Companion" className="block">
+          <CountdownCard city={city} compact />
+        </Link>
+      ) : (
+        <Link to="/ramadan" className={card}>
+          <p className={label}>Ramadan Companion</p>
+          <p className="font-semibold">Hitung mundur berbuka dan pengingat sahur</p>
+          <p className="text-sm text-zamrud-700 underline dark:text-emas-400">Atur lokasi ›</p>
+        </Link>
+      )}
 
       {tr.loading ? (
         <div className={card}><p className="text-sm opacity-60">Memuat ibadah hari ini…</p></div>

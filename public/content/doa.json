@@ -1,0 +1,140 @@
+[
+  {
+    "id": "niat-puasa",
+    "judul": "Niat puasa Ramadan",
+    "kategori": "sahur",
+    "arab": "نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ السَّنَةِ لِلَّهِ تَعَالَى",
+    "latin": "Nawaitu shauma ghadin ‘an adā’i fardhi syahri ramadhāna hādzihis sanati lillāhi ta‘ālā.",
+    "terjemah": "Aku berniat puasa esok hari untuk menunaikan kewajiban bulan Ramadan tahun ini karena Allah Ta‘ala.",
+    "sumber": "Lafaz niat yang lazim dalam fikih mazhab Syafi‘i.",
+    "catatan": "Niat tempatnya di hati; melafazkannya dianjurkan sebagian ulama untuk membantu hati."
+  },
+  {
+    "id": "hadis-sahur",
+    "judul": "Keberkahan sahur",
+    "kategori": "sahur",
+    "arab": "تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً",
+    "latin": "Tasaḥḥarū fa-inna fis-saḥūri barakah.",
+    "terjemah": "Bersahurlah, karena dalam sahur ada keberkahan.",
+    "sumber": "HR. Bukhari no. 1923 dan Muslim no. 1095."
+  },
+  {
+    "id": "doa-berbuka",
+    "judul": "Doa berbuka puasa",
+    "kategori": "berbuka",
+    "arab": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+    "latin": "Dzahabaz-zhama’u wabtallatil-‘urūqu wa tsabatal-ajru in syā’allāh.",
+    "terjemah": "Telah hilang dahaga, urat-urat telah basah, dan pahala telah tetap, insya Allah.",
+    "sumber": "HR. Abu Dawud no. 2357."
+  },
+  {
+    "id": "doa-berbuka-populer",
+    "judul": "Doa berbuka yang populer",
+    "kategori": "berbuka",
+    "arab": "اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ",
+    "latin": "Allāhumma laka shumtu wa bika āmantu wa ‘alā rizqika afthartu.",
+    "terjemah": "Ya Allah, untuk-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka.",
+    "sumber": "Abu Dawud no. 2358 (riwayat mursal).",
+    "catatan": "Banyak diamalkan masyarakat, tetapi sanadnya dinilai lemah oleh banyak ulama hadis. Doa berbuka di atas memiliki riwayat yang lebih kuat."
+  },
+  {
+    "id": "ucapan-puasa",
+    "judul": "Ucapan saat dicela atau diajak berselisih",
+    "kategori": "puasa",
+    "arab": "إِنِّي صَائِمٌ",
+    "latin": "Innī shā’im.",
+    "terjemah": "Sesungguhnya aku sedang berpuasa.",
+    "sumber": "HR. Bukhari no. 1894 dan Muslim no. 1151."
+  },
+  {
+    "id": "doa-sebelum-makan",
+    "judul": "Doa sebelum makan",
+    "kategori": "berbuka",
+    "arab": "بِسْمِ اللَّهِ",
+    "latin": "Bismillāh.",
+    "terjemah": "Dengan nama Allah.",
+    "sumber": "HR. Bukhari no. 5376 dan Muslim no. 2022.",
+    "catatan": "Jika lupa di awal, ucapkan: بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ (Bismillāhi awwalahu wa ākhirah). HR. Abu Dawud no. 3767 dan Tirmidzi no. 1858."
+  },
+  {
+    "id": "doa-sesudah-makan",
+    "judul": "Doa sesudah makan",
+    "kategori": "berbuka",
+    "rotasi": true,
+    "arab": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+    "latin": "Alḥamdu lillāhil-ladzī ath‘amanā wa saqānā wa ja‘alanā muslimīn.",
+    "terjemah": "Segala puji bagi Allah yang telah memberi kami makan dan minum serta menjadikan kami Muslim.",
+    "sumber": "HR. Abu Dawud no. 3850 dan Tirmidzi no. 3457."
+  },
+  {
+    "id": "doa-tuan-rumah",
+    "judul": "Doa untuk yang menjamu berbuka",
+    "kategori": "berbuka",
+    "rotasi": true,
+    "arab": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ وَصَلَّتْ عَلَيْكُمُ الْمَلَائِكَةُ",
+    "latin": "Afthara ‘indakumush-shā’imūn, wa akala tha‘āmakumul-abrār, wa shallat ‘alaikumul-malā’ikah.",
+    "terjemah": "Orang-orang yang berpuasa telah berbuka di tempat kalian, orang-orang baik telah menyantap makanan kalian, dan para malaikat telah mendoakan kalian.",
+    "sumber": "HR. Abu Dawud no. 3854."
+  },
+  {
+    "id": "dzikir-witir",
+    "judul": "Dzikir setelah salat witir",
+    "kategori": "malam",
+    "rotasi": true,
+    "arab": "سُبْحَانَ الْمَلِكِ الْقُدُّوسِ",
+    "latin": "Subḥānal-malikil-quddūs.",
+    "terjemah": "Maha Suci Raja Yang Maha Suci.",
+    "sumber": "HR. Nasa’i no. 1699.",
+    "catatan": "Dibaca tiga kali; pada kali ketiga dengan suara lebih keras dan panjang."
+  },
+  {
+    "id": "doa-lailatul-qadr",
+    "judul": "Doa malam Lailatul Qadr",
+    "kategori": "malam",
+    "rotasi": true,
+    "arab": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+    "latin": "Allāhumma innaka ‘afuwwun tuḥibbul-‘afwa fa‘fu ‘annī.",
+    "terjemah": "Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai permaafan, maka maafkanlah aku.",
+    "sumber": "HR. Tirmidzi no. 3513 dan Ibnu Majah no. 3850.",
+    "catatan": "Dianjurkan diperbanyak pada sepuluh malam terakhir Ramadan."
+  },
+  {
+    "id": "doa-taqabbal",
+    "judul": "Doa memohon amal diterima",
+    "kategori": "harian",
+    "rotasi": true,
+    "arab": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
+    "latin": "Rabbanā taqabbal minnā, innaka antas-samī‘ul-‘alīm.",
+    "terjemah": "Ya Tuhan kami, terimalah (amal) dari kami. Sungguh, Engkaulah Yang Maha Mendengar, Maha Mengetahui.",
+    "sumber": "QS. Al-Baqarah [2]: 127."
+  },
+  {
+    "id": "doa-sapu-jagat",
+    "judul": "Doa kebaikan dunia dan akhirat",
+    "kategori": "harian",
+    "rotasi": true,
+    "arab": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    "latin": "Rabbanā ātinā fid-dunyā ḥasanah, wa fil-ākhirati ḥasanah, wa qinā ‘adzāban-nār.",
+    "terjemah": "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.",
+    "sumber": "QS. Al-Baqarah [2]: 201."
+  },
+  {
+    "id": "doa-ampunan",
+    "judul": "Doa memohon ampunan",
+    "kategori": "harian",
+    "rotasi": true,
+    "arab": "رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+    "latin": "Rabbanā zhalamnā anfusanā wa il lam taghfir lanā wa tarḥamnā lanakūnanna minal-khāsirīn.",
+    "terjemah": "Ya Tuhan kami, kami telah menzalimi diri kami sendiri. Jika Engkau tidak mengampuni kami dan memberi rahmat kepada kami, niscaya kami termasuk orang-orang yang rugi.",
+    "sumber": "QS. Al-A‘raf [7]: 23."
+  },
+  {
+    "id": "doa-hilal",
+    "judul": "Doa ketika melihat hilal",
+    "kategori": "harian",
+    "arab": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ رَبِّي وَرَبُّكَ اللَّهُ",
+    "latin": "Allāhumma ahillahu ‘alainā bil-yumni wal-īmāni was-salāmati wal-islām, rabbī wa rabbukallāh.",
+    "terjemah": "Ya Allah, terbitkanlah bulan itu atas kami dengan membawa keberkahan, keimanan, keselamatan, dan Islam. Tuhanku dan Tuhanmu (wahai bulan) adalah Allah.",
+    "sumber": "HR. Tirmidzi no. 3451."
+  }
+]

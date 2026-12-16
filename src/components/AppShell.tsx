@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { useIsAdmin } from '../hooks/useIsAdmin';
 import { useSubscription } from '../hooks/useSubscription';
@@ -48,14 +48,22 @@ const NAV = [
   { to: '/tracker', label: 'Tracker', premium: false },
   { to: '/khatam', label: 'Khatam', premium: true },
   { to: '/tadabbur', label: 'Tadabbur', premium: true },
-  { to: '/jurnal', label: 'Jurnal', premium: true },
+  { to: '/lainnya', label: 'Lainnya', premium: false },
 ] as const;
+
+/** Halaman yang dijangkau lewat menu Lainnya; tab Lainnya tetap menyala di sana. */
+const MORE_PATHS = ['/lainnya', '/jurnal', '/grup', '/ramadan', '/pengaturan', '/admin'];
+
+function isMoreActive(pathname: string): boolean {
+  return MORE_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+}
 
 export default function AppShell() {
   const { user, signOut } = useAuth();
   const isAdmin = useIsAdmin();
   const { hasAccess, loading: subLoading } = useSubscription();
   const announcement = useAnnouncement();
+  const { pathname } = useLocation();
   const nama = (user?.user_metadata?.nama as string | undefined) ?? user?.email ?? '';
 
   return (
@@ -111,7 +119,9 @@ export default function AppShell() {
                 to={item.to}
                 className={({ isActive }) =>
                   `flex min-h-[56px] items-center justify-center text-xs font-medium ${
-                    isActive ? 'text-zamrud-700 dark:text-emas-400' : 'text-zinc-500 dark:text-zinc-400'
+                    (item.to === '/lainnya' ? isMoreActive(pathname) : isActive)
+                      ? 'text-zamrud-700 dark:text-emas-400'
+                      : 'text-zinc-500 dark:text-zinc-400'
                   }`
                 }
               >

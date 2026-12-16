@@ -1,0 +1,520 @@
+[
+ {
+  "name": "Banda Aceh",
+  "province": "Aceh",
+  "lat": 5.5483,
+  "lon": 95.3238,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Lhokseumawe",
+  "province": "Aceh",
+  "lat": 5.1801,
+  "lon": 97.1507,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Sabang",
+  "province": "Aceh",
+  "lat": 5.8933,
+  "lon": 95.3168,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Medan",
+  "province": "Sumatera Utara",
+  "lat": 3.5952,
+  "lon": 98.6722,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Binjai",
+  "province": "Sumatera Utara",
+  "lat": 3.6001,
+  "lon": 98.4854,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Pematangsiantar",
+  "province": "Sumatera Utara",
+  "lat": 2.9595,
+  "lon": 99.0687,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Padang",
+  "province": "Sumatera Barat",
+  "lat": -0.9471,
+  "lon": 100.4172,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Bukittinggi",
+  "province": "Sumatera Barat",
+  "lat": -0.3055,
+  "lon": 100.3692,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Pekanbaru",
+  "province": "Riau",
+  "lat": 0.5071,
+  "lon": 101.4478,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Dumai",
+  "province": "Riau",
+  "lat": 1.6667,
+  "lon": 101.45,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Batam",
+  "province": "Kepulauan Riau",
+  "lat": 1.0456,
+  "lon": 104.0305,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Tanjungpinang",
+  "province": "Kepulauan Riau",
+  "lat": 0.9188,
+  "lon": 104.4605,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Jambi",
+  "province": "Jambi",
+  "lat": -1.6101,
+  "lon": 103.6131,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Palembang",
+  "province": "Sumatera Selatan",
+  "lat": -2.9761,
+  "lon": 104.7754,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Lubuklinggau",
+  "province": "Sumatera Selatan",
+  "lat": -3.2943,
+  "lon": 102.8617,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Bengkulu",
+  "province": "Bengkulu",
+  "lat": -3.8004,
+  "lon": 102.2655,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Bandar Lampung",
+  "province": "Lampung",
+  "lat": -5.45,
+  "lon": 105.2667,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Pangkalpinang",
+  "province": "Bangka Belitung",
+  "lat": -2.1316,
+  "lon": 106.1169,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Jakarta",
+  "province": "DKI Jakarta",
+  "lat": -6.2088,
+  "lon": 106.8456,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Bogor",
+  "province": "Jawa Barat",
+  "lat": -6.5971,
+  "lon": 106.806,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Depok",
+  "province": "Jawa Barat",
+  "lat": -6.4025,
+  "lon": 106.7942,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Bekasi",
+  "province": "Jawa Barat",
+  "lat": -6.2383,
+  "lon": 106.9756,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Tangerang",
+  "province": "Banten",
+  "lat": -6.1783,
+  "lon": 106.6319,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Serang",
+  "province": "Banten",
+  "lat": -6.12,
+  "lon": 106.1503,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Cilegon",
+  "province": "Banten",
+  "lat": -6.0025,
+  "lon": 106.0111,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Bandung",
+  "province": "Jawa Barat",
+  "lat": -6.9175,
+  "lon": 107.6191,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Cirebon",
+  "province": "Jawa Barat",
+  "lat": -6.732,
+  "lon": 108.5523,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Sukabumi",
+  "province": "Jawa Barat",
+  "lat": -6.9277,
+  "lon": 106.93,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Tasikmalaya",
+  "province": "Jawa Barat",
+  "lat": -7.3274,
+  "lon": 108.2207,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Semarang",
+  "province": "Jawa Tengah",
+  "lat": -6.9667,
+  "lon": 110.4167,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Surakarta (Solo)",
+  "province": "Jawa Tengah",
+  "lat": -7.5755,
+  "lon": 110.8243,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Magelang",
+  "province": "Jawa Tengah",
+  "lat": -7.4797,
+  "lon": 110.2177,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Purwokerto",
+  "province": "Jawa Tengah",
+  "lat": -7.4242,
+  "lon": 109.2391,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Tegal",
+  "province": "Jawa Tengah",
+  "lat": -6.8694,
+  "lon": 109.1402,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Pekalongan",
+  "province": "Jawa Tengah",
+  "lat": -6.8886,
+  "lon": 109.6753,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Yogyakarta",
+  "province": "DI Yogyakarta",
+  "lat": -7.7956,
+  "lon": 110.3695,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Surabaya",
+  "province": "Jawa Timur",
+  "lat": -7.2575,
+  "lon": 112.7521,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Malang",
+  "province": "Jawa Timur",
+  "lat": -7.9839,
+  "lon": 112.6214,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Kediri",
+  "province": "Jawa Timur",
+  "lat": -7.848,
+  "lon": 112.0178,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Madiun",
+  "province": "Jawa Timur",
+  "lat": -7.6298,
+  "lon": 111.5239,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Jember",
+  "province": "Jawa Timur",
+  "lat": -8.1845,
+  "lon": 113.6681,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Banyuwangi",
+  "province": "Jawa Timur",
+  "lat": -8.2192,
+  "lon": 114.3691,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Probolinggo",
+  "province": "Jawa Timur",
+  "lat": -7.7543,
+  "lon": 113.2159,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Pasuruan",
+  "province": "Jawa Timur",
+  "lat": -7.6453,
+  "lon": 112.9075,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Mojokerto",
+  "province": "Jawa Timur",
+  "lat": -7.4726,
+  "lon": 112.4338,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Blitar",
+  "province": "Jawa Timur",
+  "lat": -8.0954,
+  "lon": 112.1609,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Pontianak",
+  "province": "Kalimantan Barat",
+  "lat": -0.0263,
+  "lon": 109.3425,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Singkawang",
+  "province": "Kalimantan Barat",
+  "lat": 0.9068,
+  "lon": 108.9876,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Palangka Raya",
+  "province": "Kalimantan Tengah",
+  "lat": -2.2161,
+  "lon": 113.9135,
+  "tz": "Asia/Jakarta"
+ },
+ {
+  "name": "Banjarmasin",
+  "province": "Kalimantan Selatan",
+  "lat": -3.3194,
+  "lon": 114.5908,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Banjarbaru",
+  "province": "Kalimantan Selatan",
+  "lat": -3.4572,
+  "lon": 114.8103,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Samarinda",
+  "province": "Kalimantan Timur",
+  "lat": -0.5022,
+  "lon": 117.1536,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Balikpapan",
+  "province": "Kalimantan Timur",
+  "lat": -1.2379,
+  "lon": 116.8529,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Bontang",
+  "province": "Kalimantan Timur",
+  "lat": 0.1333,
+  "lon": 117.5,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Tarakan",
+  "province": "Kalimantan Utara",
+  "lat": 3.3,
+  "lon": 117.6333,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Denpasar",
+  "province": "Bali",
+  "lat": -8.65,
+  "lon": 115.2167,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Singaraja",
+  "province": "Bali",
+  "lat": -8.112,
+  "lon": 115.0882,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Mataram",
+  "province": "Nusa Tenggara Barat",
+  "lat": -8.5833,
+  "lon": 116.1167,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Bima",
+  "province": "Nusa Tenggara Barat",
+  "lat": -8.46,
+  "lon": 118.7267,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Kupang",
+  "province": "Nusa Tenggara Timur",
+  "lat": -10.1772,
+  "lon": 123.607,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Maumere",
+  "province": "Nusa Tenggara Timur",
+  "lat": -8.6199,
+  "lon": 122.2111,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Labuan Bajo",
+  "province": "Nusa Tenggara Timur",
+  "lat": -8.4965,
+  "lon": 119.8877,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Makassar",
+  "province": "Sulawesi Selatan",
+  "lat": -5.1477,
+  "lon": 119.4327,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Palu",
+  "province": "Sulawesi Tengah",
+  "lat": -0.8917,
+  "lon": 119.8707,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Kendari",
+  "province": "Sulawesi Tenggara",
+  "lat": -3.9985,
+  "lon": 122.513,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Manado",
+  "province": "Sulawesi Utara",
+  "lat": 1.4748,
+  "lon": 124.8421,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Gorontalo",
+  "province": "Gorontalo",
+  "lat": 0.5435,
+  "lon": 123.0568,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Mamuju",
+  "province": "Sulawesi Barat",
+  "lat": -2.6748,
+  "lon": 118.886,
+  "tz": "Asia/Makassar"
+ },
+ {
+  "name": "Ambon",
+  "province": "Maluku",
+  "lat": -3.6954,
+  "lon": 128.1814,
+  "tz": "Asia/Jayapura"
+ },
+ {
+  "name": "Ternate",
+  "province": "Maluku Utara",
+  "lat": 0.7833,
+  "lon": 127.3667,
+  "tz": "Asia/Jayapura"
+ },
+ {
+  "name": "Jayapura",
+  "province": "Papua",
+  "lat": -2.5337,
+  "lon": 140.7181,
+  "tz": "Asia/Jayapura"
+ },
+ {
+  "name": "Merauke",
+  "province": "Papua Selatan",
+  "lat": -8.4932,
+  "lon": 140.4018,
+  "tz": "Asia/Jayapura"
+ },
+ {
+  "name": "Sorong",
+  "province": "Papua Barat Daya",
+  "lat": -0.8762,
+  "lon": 131.2558,
+  "tz": "Asia/Jayapura"
+ },
+ {
+  "name": "Manokwari",
+  "province": "Papua Barat",
+  "lat": -0.8615,
+  "lon": 134.062,
+  "tz": "Asia/Jayapura"
+ }
+]

@@ -23,7 +23,7 @@ export default function ForgotPasswordPage() {
       redirectTo: `${window.location.origin}/atur-sandi`,
     });
     setBusy(false);
-    if (err) setError(translateAuthError(err.message));
+    if (err) setError(translateAuthError(err.message, err.code));
     else setSent(true);
   }
 

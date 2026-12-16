@@ -5,7 +5,7 @@ SPA React + Vite + TypeScript + Tailwind, backend Supabase (paket gratis). Konte
 ## 1. Setup Supabase
 1. Buat proyek di https://supabase.com (paket Free).
 2. Buka **SQL Editor > New query**, tempel isi `supabase/migrations/0001_init.sql`, klik **Run**.
-2b. Jalankan juga `0002_grants.sql`, `0003_fase4.sql`, dan `0004_admin.sql`, dan `0005_premium_audio_konten.sql`, dan `0006_premium_gating.sql` berurutan (0003 menambah kolom khatam, tabel admin, dan override kalender). Jika proyek Anda sudah menjalankan `0001` versi lama dan muncul error "permission denied for table", jalankan `supabase/migrations/0002_grants.sql`.
+2b. Jalankan juga `0002_grants.sql`, `0003_fase4.sql`, dan `0004_admin.sql`, dan `0005_premium_audio_konten.sql`, dan `0006_premium_gating.sql`, dan `0007_v2_grup.sql` berurutan (0003 menambah kolom khatam, tabel admin, dan override kalender). Jika proyek Anda sudah menjalankan `0001` versi lama dan muncul error "permission denied for table", jalankan `supabase/migrations/0002_grants.sql`.
 3. Verifikasi di **Table Editor**: 5 tabel muncul dengan ikon RLS aktif. Di **Database > Triggers** ada `on_auth_user_created`.
 4. **Authentication > Providers > Email**: aktif. Tentukan apakah *Confirm email* dinyalakan (disarankan aktif).
 5. **Authentication > URL Configuration**: isi *Site URL* (mis. `http://localhost:5173`; ganti ke domain produksi saat rilis) dan tambahkan domain produksi di *Redirect URLs*.
@@ -85,3 +85,16 @@ Daftarkan akun biasa (atau buat di Supabase Dashboard > Authentication > Users >
 | Tracker kustom | tidak | ya |
 
 Akun admin dianggap punya akses penuh. Saat premium berakhir, data tetap tersimpan dan hanya penambahan atau perubahan yang ditolak. Tampilan dikunci lewat `PremiumRoute`; penulisan dikunci di database oleh `0006_premium_gating.sql`.
+
+## V2.0
+**Ramadan Companion** (`/ramadan`, gratis)
+- Jadwal imsak, subuh, terbit, dzuhur, ashar, maghrib, dan isya dihitung di perangkat (`src/lib/prayer.ts`), tanpa API dan tanpa mengirim lokasi ke server. Metode mengikuti pola Kemenag RI (Subuh -20°, Isya -18°, terbit/magrib pada -1°, Ashar Syafi'i, ihtiyat +2 menit, Dzuhur +3). Hasilnya diuji terhadap 70 titik jadwal resmi Kemenag Ramadan 1447 H (Jakarta, Surabaya, Makassar, Banda Aceh): selisih maksimal 1 menit dan Maghrib tidak pernah lebih awal dari Kemenag. Tetap tampilkan pesan agar pengguna merujuk jadwal resmi.
+- Lokasi: pilih dari 74 kota (`public/content/kota.json`) atau "Gunakan lokasi saya"; disimpan di browser.
+- Pengingat: (1) notifikasi di aplikasi lewat `public/sw.js`, hanya berbunyi saat aplikasi atau tab terbuka; (2) kalender `.ics` berisi acara dan alarm sahur dan berbuka selama Ramadan, yang tetap berbunyi saat aplikasi ditutup. Push server tidak dipakai karena paket gratis tanpa Edge Functions.
+- Doa: `public/content/doa.json` (14 doa dengan rujukan). Tampil sesuai fase (sahur, berpuasa, berbuka, malam) dan satu doa pilihan per hari. Cocokkan teks dan rujukan dengan ustaz sebelum rilis.
+
+**Grup tadarus** (`/grup`, premium): buat grup (maks. 3 per pengguna, 30 anggota, 5 grup diikuti), undang dengan kode atau tautan `/grup?kode=...`. Anggota melihat progres khatam, streak, aktivitas terakhir, dan jumlah refleksi anggota lain jika anggota itu membagikannya (bisa dimatikan per grup). Isi refleksi tidak pernah dibagikan. Semua akses lewat fungsi database; tabel grup tidak bisa dibaca langsung dari klien.
+
+**Ekspor jurnal ke PDF** (`/jurnal/cetak`, premium): halaman cetak berisi ayat, kosakata, pertanyaan, dan refleksi, lalu "Simpan sebagai PDF" lewat dialog cetak browser. Cara ini dipilih agar teks Arab tampil benar dan berkasnya kecil.
+
+Navigasi bawah kini: Beranda, Tracker, Khatam, Tadabbur, Lainnya (Ramadan Companion, Jurnal, Grup, Pengaturan, Admin).
