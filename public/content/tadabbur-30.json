@@ -6,7 +6,8 @@
       "latin": "Al-ḥamdu lillāhi rabbil-ʿālamīn",
       "terjemah": "Segala puji bagi Allah, Tuhan semesta alam.",
       "surah": "Al-Fatihah",
-      "ayat_number": 2
+      "ayat_number": 2,
+      "surah_number": 1
     },
     "kosakata": {
       "kata": "رَبّ",
@@ -28,7 +29,8 @@
       "latin": "Qul huwallāhu aḥad",
       "terjemah": "Katakanlah (Muhammad), \"Dialah Allah, Yang Maha Esa.\"",
       "surah": "Al-Ikhlas",
-      "ayat_number": 1
+      "ayat_number": 1,
+      "surah_number": 112
     },
     "kosakata": {
       "kata": "أَحَد",
@@ -50,7 +52,8 @@
       "latin": "Wal-ʿaṣr",
       "terjemah": "Demi masa.",
       "surah": "Al-'Asr",
-      "ayat_number": 1
+      "ayat_number": 1,
+      "surah_number": 103
     },
     "kosakata": {
       "kata": "عَصْر",

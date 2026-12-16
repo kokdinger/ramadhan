@@ -5,7 +5,7 @@ SPA React + Vite + TypeScript + Tailwind, backend Supabase (paket gratis). Konte
 ## 1. Setup Supabase
 1. Buat proyek di https://supabase.com (paket Free).
 2. Buka **SQL Editor > New query**, tempel isi `supabase/migrations/0001_init.sql`, klik **Run**.
-2b. Jalankan juga `0002_grants.sql`, `0003_fase4.sql`, dan `0004_admin.sql`, dan `0005_premium_audio_konten.sql`, dan `0006_premium_gating.sql`, `0007_v2_grup.sql`, dan `0008_fix_premium_tracker.sql` berurutan (0003 menambah kolom khatam, tabel admin, dan override kalender; 0008 menambah kolom `premium_url` dan memperbaiki izin tracker kustom). Jika proyek Anda sudah menjalankan `0001` versi lama dan muncul error "permission denied for table", jalankan `supabase/migrations/0002_grants.sql`.
+2b. Jalankan juga `0002_grants.sql`, `0003_fase4.sql`, dan `0004_admin.sql`, dan `0005_premium_audio_konten.sql`, dan `0006_premium_gating.sql`, `0007_v2_grup.sql`, `0008_fix_premium_tracker.sql`, dan `0009_fix_tracker_recursion.sql` berurutan (0003 menambah kolom khatam, tabel admin, dan override kalender; 0008 menambah kolom `premium_url` dan izin tracker kustom; 0009 memperbaiki policy tracker yang rekursif). Jika proyek Anda sudah menjalankan `0001` versi lama dan muncul error "permission denied for table", jalankan `supabase/migrations/0002_grants.sql`.
 3. Verifikasi di **Table Editor**: 5 tabel muncul dengan ikon RLS aktif. Di **Database > Triggers** ada `on_auth_user_created`.
 4. **Authentication > Providers > Email**: aktif. Tentukan apakah *Confirm email* dinyalakan (disarankan aktif).
 5. **Authentication > URL Configuration**: isi *Site URL* (mis. `http://localhost:5173`; ganti ke domain produksi saat rilis) dan tambahkan domain produksi di *Redirect URLs*.
@@ -22,8 +22,20 @@ npm run dev
 ## 3. Konten
 - `public/content/tadabbur-30.json`: hari 1-3 lengkap, hari 4-30 placeholder (`"placeholder": true`).
 - `public/content/hijri-calendar.json`: tabel awal bulan Hijriah. **Perbarui manual** setelah sidang isbat Kemenag (ubah `startGregorian`, `length`, `confirmed`).
-- `public/audio/`: taruh file audio sesuai path di JSON.
+- `public/audio/`: taruh file audio sesuai path di JSON. Audio ayat dibangkitkan otomatis (lihat di bawah), audio kosakata direkam manual.
 - Teks Arab dan terjemahan harus diverifikasi terhadap mushaf Kemenag / ustaz sebelum rilis.
+
+### Audio dan teks ayat dari API gratis
+`npm run fetch:quran` (skrip `scripts/fetch-quran-audio.mjs`) mengambil data untuk setiap hari yang sudah punya `ayat.surah` + `ayat.ayat_number`:
+
+| Data | Sumber | Lisensi/biaya |
+|---|---|---|
+| Teks Arab Uthmani, transliterasi latin, terjemahan Indonesia | `https://api.alquran.cloud` (edisi `quran-uthmani`, `en.transliteration`, `id.indonesian`) | gratis, tanpa API key |
+| Audio per ayat, qari Mishary Alafasy 128 kbps | `https://everyayah.com/data/Alafasy_128kbps/SSSAAA.mp3` (cadangan: `cdn.islamic.network`) | gratis, tanpa API key |
+
+Audio **disimpan lokal** di `public/audio/ayat/SSS-AAA.mp3` (3 digit nomor surah + 3 digit nomor ayat) lalu ikut ter-deploy ke Cloudflare Pages, sehingga tidak memakai kuota Supabase Storage (1 GB) dan tidak bergantung pada API saat runtime. Batas Cloudflare yang relevan: **25 MiB per file**, **20.000 file per deployment** — untuk 30 hari (maks. 2 audio/hari) sangat lega (±60 KB–1 MB per ayat).
+
+Opsi perintah: `npm run fetch:quran -- --day 4` (satu hari), `--force` (unduh ulang), `--refresh-text` (timpa teks lama dengan versi API). Kolom `ayat.surah_number` ditulis otomatis dan bisa diisi manual bila nama surah tidak dikenali. Audio kosakata tidak tersedia di API (rekaman sendiri) — skrip melaporkan jumlah yang masih kosong.
 
 ## 4. Deploy
 Build: `npm run build`, output `dist/`.
@@ -37,6 +49,7 @@ Build: `npm run build`, output `dist/`.
 - **Halaman `/grup` menampilkan `Could not find the function public.my_groups ... in the schema cache`**: migrasi `0007_v2_grup.sql` belum dijalankan di proyek Supabase. Buka **SQL Editor**, tempel seluruh isi `supabase/migrations/0007_v2_grup.sql`, klik **Run**, lalu muat ulang halaman (file ini idempoten, aman dijalankan berulang).
   Cek cepat tanpa membuka dashboard: `POST https://<project-ref>.supabase.co/rest/v1/rpc/my_groups` dengan header `apikey: <anon key>` — bila balas `PGRST202`/`PGRST205`, tabel `groups`/`group_members` dan fungsinya memang belum ada.
 - **Tracker kustom menolak ditambah padahal premium aktif** ("Database menolak penambahan tracker" / "Izin tabel tracker belum lengkap"): jalankan `supabase/migrations/0008_fix_premium_tracker.sql`. File itu menyamakan `is_premium()` (premium **atau** admin), mengulang `GRANT` tabel + sequence `custom_trackers`, dan membuat ulang policy RLS. Untuk akun admin, penyebab paling sering adalah `is_premium()` versi `0005` yang belum mengenal admin.
+- **Kode `42P17` saat menambah tracker** ("infinite recursion detected in policy for relation custom_trackers"): policy INSERT versi `0008` memakai subquery `count(*)` ke tabel yang sama, sehingga policy memanggil dirinya sendiri. Jalankan `supabase/migrations/0009_fix_tracker_recursion.sql` — policy kini memakai fungsi `public.custom_tracker_count()` (SECURITY DEFINER) yang melewati RLS.
 
 ## Catatan paket gratis Supabase
 Proyek Free otomatis di-pause setelah sekitar 1 minggu tanpa aktivitas; pastikan ada trafik atau ping berkala sebelum dan sesudah rilis.

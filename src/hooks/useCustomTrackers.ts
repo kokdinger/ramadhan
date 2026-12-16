@@ -21,10 +21,13 @@ async function trackerErrorMessage(err: { code?: string | null; message: string 
   if (err.code === 'PGRST205') {
     return 'Tabel tracker belum ada di database. Jalankan 0005_premium_audio_konten.sql lalu 0008_fix_premium_tracker.sql.';
   }
+  if (err.code === '42P17' || /infinite recursion/i.test(err.message)) {
+    return 'Policy database rekursif (kode 42P17). Jalankan supabase/migrations/0009_fix_tracker_recursion.sql lalu muat ulang halaman.';
+  }
   if (/row-level security/i.test(err.message)) {
     const { data: premiumOnServer } = await supabase.rpc('is_premium');
     return premiumOnServer === true
-      ? 'Server menganggap premium aktif, tetapi policy/izin tabel menolak. Jalankan supabase/migrations/0008_fix_premium_tracker.sql.'
+      ? 'Server menganggap premium aktif, tetapi policy/izin tabel menolak. Pastikan migrasi 0008 dan 0009 sudah dijalankan.'
       : 'Server menganggap premium belum aktif. Pastikan masa aktif belum berakhir (akun admin juga dihitung premium setelah migrasi 0008).';
   }
   if (/permission denied for sequence/i.test(err.message)) {
