@@ -24,6 +24,9 @@ async function trackerErrorMessage(err: { code?: string | null; message: string 
   if (err.code === '42P17' || /infinite recursion/i.test(err.message)) {
     return 'Policy database rekursif (kode 42P17). Jalankan supabase/migrations/0009_fix_tracker_recursion.sql lalu muat ulang halaman.';
   }
+  if (!err.code && /failed to fetch|load failed|networkerror|network error|timeout|timed out/i.test(err.message)) {
+    return 'Koneksi ke server terputus saat menyimpan. Periksa internet/data seluler (matikan VPN atau pemblokir iklan bila ada), lalu coba lagi.';
+  }
   if (/row-level security/i.test(err.message)) {
     const { data: premiumOnServer } = await supabase.rpc('is_premium');
     return premiumOnServer === true
@@ -36,7 +39,9 @@ async function trackerErrorMessage(err: { code?: string | null; message: string 
   if (err.code === '42501') {
     return 'Izin tabel tracker belum lengkap. Jalankan supabase/migrations/0008_fix_premium_tracker.sql.';
   }
-  return `Gagal menambah tracker. Coba lagi. (kode ${err.code ?? 'tidak diketahui'})`;
+  const code = err.code || 'tanpa kode';
+  const detail = err.message ? ` ${err.message.slice(0, 200)}` : '';
+  return `Gagal menambah tracker. Coba lagi. (kode ${code}.${detail})`;
 }
 
 export function useCustomTrackers() {
@@ -73,12 +78,30 @@ export function useCustomTrackers() {
       const clean = label.trim();
       if (clean.length < 1 || clean.length > 60) return 'Nama tracker 1 sampai 60 karakter.';
       if (ref.current.length >= MAX_CUSTOM_TRACKERS) return `Maksimal ${MAX_CUSTOM_TRACKERS} tracker.`;
+      const lastId = ref.current.reduce((max, t) => Math.max(max, t.id), 0);
       const { data, error } = await supabase
         .from('custom_trackers')
         .insert({ user_id: user.id, label: clean })
         .select('id,label')
         .single();
-      if (error) return await trackerErrorMessage(error);
+      if (error) {
+        // Error tanpa kode hampir selalu berarti koneksi terputus, bukan penolakan
+        // database. Cek apakah barisnya tetap tersimpan agar tidak muncul duplikat.
+        if (!error.code) {
+          const { data: saved } = await supabase
+            .from('custom_trackers')
+            .select('id,label')
+            .eq('label', clean)
+            .order('id', { ascending: false })
+            .limit(1);
+          const row = saved?.[0];
+          if (row && row.id > lastId) {
+            setTrackers((prev) => (prev.some((t) => t.id === row.id) ? prev : [...prev, row]));
+            return null;
+          }
+        }
+        return await trackerErrorMessage(error);
+      }
       setTrackers((prev) => [...prev, data]);
       return null;
     },
