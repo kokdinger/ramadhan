@@ -12,6 +12,30 @@ export const MAX_CUSTOM_TRACKERS = 20;
 /** Id tugas di daily_progress untuk tracker kustom. */
 export const customTaskId = (id: number): string => `c_${id}`;
 
+/**
+ * Terjemahkan error PostgREST saat INSERT tracker. RLS menolak dengan 42501 dan
+ * pesan generiknya mudah disalahartikan sebagai "premium belum aktif", jadi status
+ * premium di server ikut dicek agar pesannya menunjuk penyebab sebenarnya.
+ */
+async function trackerErrorMessage(err: { code?: string | null; message: string }): Promise<string> {
+  if (err.code === 'PGRST205') {
+    return 'Tabel tracker belum ada di database. Jalankan 0005_premium_audio_konten.sql lalu 0008_fix_premium_tracker.sql.';
+  }
+  if (/row-level security/i.test(err.message)) {
+    const { data: premiumOnServer } = await supabase.rpc('is_premium');
+    return premiumOnServer === true
+      ? 'Server menganggap premium aktif, tetapi policy/izin tabel menolak. Jalankan supabase/migrations/0008_fix_premium_tracker.sql.'
+      : 'Server menganggap premium belum aktif. Pastikan masa aktif belum berakhir (akun admin juga dihitung premium setelah migrasi 0008).';
+  }
+  if (/permission denied for sequence/i.test(err.message)) {
+    return 'Izin tabel tracker belum lengkap. Jalankan supabase/migrations/0008_fix_premium_tracker.sql.';
+  }
+  if (err.code === '42501') {
+    return 'Izin tabel tracker belum lengkap. Jalankan supabase/migrations/0008_fix_premium_tracker.sql.';
+  }
+  return `Gagal menambah tracker. Coba lagi. (kode ${err.code ?? 'tidak diketahui'})`;
+}
+
 export function useCustomTrackers() {
   const { user } = useAuth();
   const [trackers, setTrackers] = useState<CustomTracker[]>([]);
@@ -51,7 +75,7 @@ export function useCustomTrackers() {
         .insert({ user_id: user.id, label: clean })
         .select('id,label')
         .single();
-      if (error) return 'Gagal menambah tracker. Pastikan premium Anda masih aktif.';
+      if (error) return await trackerErrorMessage(error);
       setTrackers((prev) => [...prev, data]);
       return null;
     },

@@ -1,6 +1,6 @@
 # Daftar uji alur end-to-end
 
-Jalankan berurutan di browser dengan proyek Supabase yang sudah memakai migrasi 0001 sampai 0005.
+Jalankan berurutan di browser dengan proyek Supabase yang sudah memakai migrasi 0001 sampai 0008.
 Gunakan dua akun: **admin** (A) dan **pengguna biasa** (B), sebaiknya di dua profil browser.
 
 ## 1. Akun dan kuota
@@ -39,6 +39,8 @@ Gratis: hanya tracker ibadah bawaan. Premium: khatam, tadabbur, jurnal, tracker 
 - [ ] B memakai khatam, menulis refleksi, menambah tracker kustom dan mencentangnya. Streak dan cincin tidak berubah karena tracker kustom.
 - [ ] 11 kode salah berturut-turut: percobaan ke-11 menampilkan batas percobaan.
 - [ ] A mencabut premium B: halaman premium terkunci lagi, tetapi data khatam dan jurnal B tidak hilang (tampil kembali setelah diperpanjang).
+- [ ] A mengisi "Tautan pembelian langganan" di `/admin/pengaturan` (mis. https://checkout.contoh.com/premium), lalu B membuka Pengaturan dan halaman `/khatam` yang terkunci: tombol "Langganan premium" membuka tautan itu di tab baru.
+- [ ] A mengosongkan tautan pembelian: tombol berganti jadi keterangan bahwa tautan belum diatur, dan kontak admin hanya disebut untuk kendala.
 - [ ] Akun admin (A) mengakses semua fitur tanpa kode.
 
 ## 6. Dashboard, tema, akses

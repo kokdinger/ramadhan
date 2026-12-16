@@ -61,6 +61,7 @@ export type AppSettingsRow = {
   announcement: string;
   admin_contact: string;
   premium_info: string;
+  premium_url: string;
   updated_at: string;
 };
 
@@ -138,7 +139,7 @@ export type Database = {
       khatam_log: Table<KhatamLog, { user_id: string; log_date: string; juz: number; halaman: number; ayat?: number | null }>;
       tadabbur_journal: Table<TadabburJournal, { user_id: string; day_number: number; reflection: string }>;
       hijri_months: Table<HijriMonthRow, { year: number; month: number; name: string; start_gregorian: string; length: number; confirmed?: boolean; updated_at?: string }>;
-      app_settings: Table<AppSettingsRow, { id?: number; max_users?: number; registration_enabled?: boolean; announcement?: string; admin_contact?: string; premium_info?: string; updated_at?: string }>;
+      app_settings: Table<AppSettingsRow, { id?: number; max_users?: number; registration_enabled?: boolean; announcement?: string; admin_contact?: string; premium_info?: string; premium_url?: string; updated_at?: string }>;
       subscriptions: Table<SubscriptionRow, { user_id: string; premium_until: string; updated_at?: string }>;
       custom_trackers: Table<CustomTrackerRow, { user_id: string; label: string }>;
       tadabbur_content: Table<TadabburContentRow, { day_number: number; data: unknown; updated_at?: string }>;

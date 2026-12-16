@@ -94,7 +94,7 @@ function PremiumTeaser() {
     <Link to="/pengaturan#premium" className={card}>
       <p className={`${label} text-emas-600 dark:text-emas-400`}>Premium</p>
       <p className="font-semibold">Buka khatam, tadabbur, jurnal, dan tracker kustom</p>
-      <p className="text-sm opacity-70">Tracker ibadah harian tetap gratis. Hubungi admin untuk kode aktivasi.</p>
+      <p className="text-sm opacity-70">Tracker ibadah harian tetap gratis. Langganan lewat tautan pembelian di Pengaturan.</p>
       <p className="mt-1 text-sm font-medium text-zamrud-700 underline dark:text-emas-400">Lihat cara berlangganan ›</p>
     </Link>
   );

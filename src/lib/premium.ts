@@ -18,6 +18,13 @@ export function contactHref(contact: string): string | null {
   return `https://wa.me/${intl}`;
 }
 
+/** Tautan pembelian langganan: hanya http(s) yang valid, selain itu null. */
+export function webHref(url: string | null | undefined): string | null {
+  const u = (url ?? '').trim();
+  if (!u) return null;
+  return /^https?:\/\/[^\s]+$/i.test(u) ? u : null;
+}
+
 export function formatDateTimeID(iso: string): string {
   return new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso));
 }

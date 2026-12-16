@@ -5,7 +5,7 @@ SPA React + Vite + TypeScript + Tailwind, backend Supabase (paket gratis). Konte
 ## 1. Setup Supabase
 1. Buat proyek di https://supabase.com (paket Free).
 2. Buka **SQL Editor > New query**, tempel isi `supabase/migrations/0001_init.sql`, klik **Run**.
-2b. Jalankan juga `0002_grants.sql`, `0003_fase4.sql`, dan `0004_admin.sql`, dan `0005_premium_audio_konten.sql`, dan `0006_premium_gating.sql`, dan `0007_v2_grup.sql` berurutan (0003 menambah kolom khatam, tabel admin, dan override kalender). Jika proyek Anda sudah menjalankan `0001` versi lama dan muncul error "permission denied for table", jalankan `supabase/migrations/0002_grants.sql`.
+2b. Jalankan juga `0002_grants.sql`, `0003_fase4.sql`, dan `0004_admin.sql`, dan `0005_premium_audio_konten.sql`, dan `0006_premium_gating.sql`, `0007_v2_grup.sql`, dan `0008_fix_premium_tracker.sql` berurutan (0003 menambah kolom khatam, tabel admin, dan override kalender; 0008 menambah kolom `premium_url` dan memperbaiki izin tracker kustom). Jika proyek Anda sudah menjalankan `0001` versi lama dan muncul error "permission denied for table", jalankan `supabase/migrations/0002_grants.sql`.
 3. Verifikasi di **Table Editor**: 5 tabel muncul dengan ikon RLS aktif. Di **Database > Triggers** ada `on_auth_user_created`.
 4. **Authentication > Providers > Email**: aktif. Tentukan apakah *Confirm email* dinyalakan (disarankan aktif).
 5. **Authentication > URL Configuration**: isi *Site URL* (mis. `http://localhost:5173`; ganti ke domain produksi saat rilis) dan tambahkan domain produksi di *Redirect URLs*.
@@ -36,6 +36,7 @@ Build: `npm run build`, output `dist/`.
 
 - **Halaman `/grup` menampilkan `Could not find the function public.my_groups ... in the schema cache`**: migrasi `0007_v2_grup.sql` belum dijalankan di proyek Supabase. Buka **SQL Editor**, tempel seluruh isi `supabase/migrations/0007_v2_grup.sql`, klik **Run**, lalu muat ulang halaman (file ini idempoten, aman dijalankan berulang).
   Cek cepat tanpa membuka dashboard: `POST https://<project-ref>.supabase.co/rest/v1/rpc/my_groups` dengan header `apikey: <anon key>` — bila balas `PGRST202`/`PGRST205`, tabel `groups`/`group_members` dan fungsinya memang belum ada.
+- **Tracker kustom menolak ditambah padahal premium aktif** ("Database menolak penambahan tracker" / "Izin tabel tracker belum lengkap"): jalankan `supabase/migrations/0008_fix_premium_tracker.sql`. File itu menyamakan `is_premium()` (premium **atau** admin), mengulang `GRANT` tabel + sequence `custom_trackers`, dan membuat ulang policy RLS. Untuk akun admin, penyebab paling sering adalah `is_premium()` versi `0005` yang belum mengenal admin.
 
 ## Catatan paket gratis Supabase
 Proyek Free otomatis di-pause setelah sekitar 1 minggu tanpa aktivitas; pastikan ada trafik atau ping berkala sebelum dan sesudah rilis.
@@ -76,7 +77,7 @@ Daftarkan akun biasa (atau buat di Supabase Dashboard > Authentication > Users >
 
 ## Premium, pengaturan pengguna, dan konten dari admin (Fase 6)
 - **Pengaturan pengguna** (`/pengaturan`): ubah nama, buat atau ganti kata sandi (pengguna Google bisa membuat kata sandi agar masuk tanpa Google), tema, dan aktivasi premium. "Lupa kata sandi" ada di halaman masuk. Tambahkan `https://domain-anda/atur-sandi` ke Redirect URLs di Authentication > URL Configuration.
-- **Premium**: dibeli manual lewat admin. Admin membuat kode di `/admin/premium` dengan masa aktif pilihan; pengguna menukarnya di Pengaturan. Penukaran dibatasi 10 percobaan gagal per jam. Fitur premium saat ini: tracker kustom (maksimal 20). Penambahan tracker dicek di database, bukan hanya di tampilan.
+- **Premium**: dibeli lewat **tautan pembelian** yang diatur admin di `/admin/pengaturan` (kolom "Tautan pembelian langganan" → disimpan di `app_settings.premium_url`). Tautan itu tampil sebagai tombol "Langganan premium" di Pengaturan dan halaman fitur terkunci; kontak admin hanya dipakai untuk laporan kendala/error. Kode aktivasi tetap dibuat admin di `/admin/premium` dengan masa aktif pilihan; pengguna menukarnya di Pengaturan. Penukaran dibatasi 10 percobaan gagal per jam. Fitur premium saat ini: tracker kustom (maksimal 20). Penambahan tracker dicek di database, bukan hanya di tampilan.
 - **Konten tadabbur dari admin**: `/admin/tadabbur` menyimpan perubahan ke tabel `tadabbur_content` (menimpa JSON bawaan per hari). Audio diunggah ke bucket Storage `tadabbur-audio` (publik, maks. 10 MB per file; paket gratis Supabase menyediakan 1 GB).
 - **Dashboard** (`/dashboard`) merangkum ibadah hari ini, streak, khatam, dan tadabbur.
 - Daftar uji alur: `docs/UJI-ALUR.md`.

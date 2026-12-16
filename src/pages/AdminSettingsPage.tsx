@@ -16,6 +16,7 @@ export default function AdminSettingsPage() {
   const [announcement, setAnnouncement] = useState('');
   const [adminContact, setAdminContact] = useState('');
   const [premiumInfo, setPremiumInfo] = useState('');
+  const [premiumUrl, setPremiumUrl] = useState('');
   const [totalUsers, setTotalUsers] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
@@ -32,6 +33,7 @@ export default function AdminSettingsPage() {
         setAnnouncement(s.announcement);
         setAdminContact(s.admin_contact);
         setPremiumInfo(s.premium_info);
+        setPremiumUrl(s.premium_url ?? '');
       }
       if (!stats.error) setTotalUsers((stats.data as AdminStats).total_users);
       setLoading(false);
@@ -53,6 +55,11 @@ export default function AdminSettingsPage() {
       setMessage({ type: 'error', text: 'Pengumuman maksimal 300 karakter.' });
       return;
     }
+    const url = premiumUrl.trim();
+    if (url !== '' && !/^https?:\/\/[^\s]+$/i.test(url)) {
+      setMessage({ type: 'error', text: 'Tautan pembelian harus diawali http:// atau https:// dan tanpa spasi.' });
+      return;
+    }
     setSaving(true);
     const { data, error } = await supabase
       .from('app_settings')
@@ -62,14 +69,17 @@ export default function AdminSettingsPage() {
         announcement: announcement.trim(),
         admin_contact: adminContact.trim(),
         premium_info: premiumInfo.trim(),
+        premium_url: url,
         updated_at: new Date().toISOString(),
       })
       .eq('id', 1)
       .select('id');
     setSaving(false);
 
-    if (error) setMessage({ type: 'error', text: `Gagal menyimpan: ${error.message}` });
-    else if (!data || data.length === 0) {
+    if (error) {
+      const hint = /premium_url/i.test(error.message) ? ' Jalankan supabase/migrations/0008_fix_premium_tracker.sql agar kolom tautan pembelian tersedia.' : '';
+      setMessage({ type: 'error', text: `Gagal menyimpan: ${error.message}.${hint}` });
+    } else if (!data || data.length === 0) {
       setMessage({ type: 'error', text: 'Tidak ada baris yang diperbarui. Pastikan migrasi 0004_admin.sql sudah dijalankan dan akun ini admin.' });
     } else setMessage({ type: 'ok', text: 'Pengaturan tersimpan.' });
   }
@@ -136,6 +146,11 @@ export default function AdminSettingsPage() {
         <label htmlFor="premium-info" className="text-sm font-medium">Info harga dan manfaat</label>
         <textarea id="premium-info" className={`${input} mt-1 min-h-[96px] py-2`} maxLength={500} placeholder="Mis. Premium Rp25.000 per bulan: tracker kustom tanpa batas." value={premiumInfo} onChange={(e) => setPremiumInfo(e.target.value)} />
         <p className="text-right text-xs opacity-60">{premiumInfo.length}/500</p>
+        <label htmlFor="premium-url" className="mt-3 block text-sm font-medium">Tautan pembelian langganan</label>
+        <input id="premium-url" className={`${input} mt-1`} maxLength={500} placeholder="https://checkout.contoh.com/premium" value={premiumUrl} onChange={(e) => setPremiumUrl(e.target.value)} />
+        <p className="mt-1 text-xs opacity-60">
+          Muncul sebagai tombol &quot;Langganan premium&quot; di Pengaturan dan halaman fitur terkunci. Kontak admin di atas hanya dipakai untuk laporan kendala/error.
+        </p>
       </section>
 
       {message && (
